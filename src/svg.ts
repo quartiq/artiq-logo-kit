@@ -87,3 +87,26 @@ export const compose = (components: [Component, ...Component[]]) => {
     </svg>
   `;
 };
+
+// Colours are hexadecimal; matching palettes share the same CSS class.
+export const paint = (
+  component: Component,
+  light: string,
+  dark = light,
+): Component => {
+  const name = `paint-${light.slice(1)}-${dark.slice(1)}`;
+
+  return {
+    ...component,
+    defs: `
+      ${component.defs}
+      <style>
+        .${name} { color: ${light}; }
+        @media (prefers-color-scheme: dark) {
+          .${name} { color: ${dark}; }
+        }
+      </style>
+    `,
+    body: `<g class="${name}">${component.body}</g>`,
+  };
+};
