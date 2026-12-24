@@ -1,4 +1,11 @@
-import { crank } from "./src/crank.ts";
-import { crankSvg } from "./src/crank-svg.ts";
+import { mkdir, writeFile } from "node:fs/promises";
+import { format } from "prettier";
+import { render } from "./src/logos/artiq.ts";
 
-process.stdout.write(crankSvg(crank()));
+const output = new URL("./dist/", import.meta.url);
+
+await mkdir(output, { recursive: true });
+await writeFile(
+  new URL("artiq.svg", output),
+  await format(render(), { parser: "html" }),
+);
