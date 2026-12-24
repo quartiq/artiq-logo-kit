@@ -1,4 +1,4 @@
-import { orbits } from "./src/orbits.ts";
-import { orbitsSvg } from "./src/orbits-svg.ts";
+import { crank } from "./src/crank.ts";
+import { crankSvg } from "./src/crank-svg.ts";
 
-process.stdout.write(orbitsSvg(orbits()));
+process.stdout.write(crankSvg(crank()));

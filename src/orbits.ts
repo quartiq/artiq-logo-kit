@@ -1,4 +1,4 @@
-const radians = (degrees: number) => (degrees * Math.PI) / 180;
+import { radians } from "./geometry.ts";
 
 // Orbit indices: 0 = vertical, 1 = rising, 2 = falling.
 // Each pair has four crossings, ordered around their common centre.
