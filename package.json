@@ -11,5 +11,6 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "render": "node render.ts"
-  }
+  },
+  "license": "LGPL-3.0-or-later"
 }
