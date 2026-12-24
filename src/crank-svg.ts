@@ -5,8 +5,7 @@ export const crankSvg = ({ heads, transitions, clearance }: Crank) => {
   const [large, small] = heads;
   const [left, right] = transitions;
 
-  const point = ({ x, y }: Point, side = 1) =>
-    `${x} ${side * y}`;
+  const point = ({ x, y }: Point, side = 1) => `${x} ${side * y}`;
 
   // Upper edge, small head, mirrored lower edge, large head.
   const outline = `

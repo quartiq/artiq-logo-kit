@@ -25,8 +25,7 @@ export const orbits = ({
       const local = angle - radians(rotations[a]);
 
       // Distance from the centre to the ellipse along this ray.
-      const radius =
-        1 / Math.hypot(Math.cos(local) / rx, Math.sin(local) / ry);
+      const radius = 1 / Math.hypot(Math.cos(local) / rx, Math.sin(local) / ry);
 
       return {
         x: radius * Math.cos(angle),
