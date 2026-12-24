@@ -51,8 +51,10 @@ export const rotate = (component: Component, angle: number): Component => {
   };
 };
 
-export const compose = (components: [Component, ...Component[]]) => {
-  const bounds = enclose(components.map((component) => component.bounds()));
+export const compose = (
+  components: [Component, ...Component[]],
+  bounds = enclose(components.map((component) => component.bounds())),
+) => {
   const margin = 1;
   const x = bounds.left - margin;
   const y = bounds.top - margin;

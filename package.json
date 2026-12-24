@@ -10,7 +10,8 @@
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "render": "node render.ts"
+    "render": "node render.ts",
+    "render:loop": "node render-loop.ts"
   },
   "license": "LGPL-3.0-or-later"
 }

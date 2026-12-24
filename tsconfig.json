@@ -10,5 +10,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src/**/*.ts", "render.ts"]
+  "include": ["src/**/*.ts", "render.ts", "render-loop.ts"]
 }

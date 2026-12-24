@@ -4,7 +4,7 @@ import { mask } from "../svg.ts";
 export const rx = 59.3;
 export const ry = 146.2;
 export const stroke = 14.5;
-const clearance = 11;
+export const clearance = 11;
 export const rotations = [0, 60, 120];
 
 // Orbit indices: 0 = vertical, 1 = rising, 2 = falling.
@@ -69,31 +69,40 @@ const maskBounds = {
   bottom: extent,
 };
 
-const masks = rotations
-  .map((_, orbit) =>
-    mask(
-      `weave-${orbit}`,
-      maskBounds,
-      crossings
-        .map(({ over, under }, index) =>
-          under === orbit
-            ? `
-              <use
-                href="#orbit-${over}"
-                clip-path="url(#crossing-${index})"
-                fill="none"
-                stroke="black"
-                stroke-width="${stroke + 2 * clearance}"
-              />
-            `
-            : "",
-        )
-        .join(""),
-    ),
-  )
-  .join("");
+export const crossingMasks = (cutout: (orbit: number) => string) =>
+  clips +
+  rotations
+    .map((_, orbit) =>
+      mask(
+        `weave-${orbit}`,
+        maskBounds,
+        crossings
+          .map(({ over, under }, index) =>
+            under === orbit
+              ? `
+                <g clip-path="url(#crossing-${index})">
+                  ${cutout(over)}
+                </g>
+              `
+              : "",
+          )
+          .join(""),
+      ),
+    )
+    .join("");
 
-export const defs = `${ellipses}${clips}${masks}`;
+export const defs =
+  ellipses +
+  crossingMasks(
+    (orbit) => `
+      <use
+        href="#orbit-${orbit}"
+        fill="none"
+        stroke="black"
+        stroke-width="${stroke + 2 * clearance}"
+      />
+    `,
+  );
 
 export const body = rotations
   .map(
