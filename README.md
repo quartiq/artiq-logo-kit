@@ -56,8 +56,10 @@ Static exports accept:
 PNG exports preserve proportions and center the logo on a transparent
 canvas. SVG exports retain their intrinsic view box.
 
-The animation is 2.4 seconds at 60 frames per second, rendered at
-512 × 512 pixels. The preview displays it at 256 × 256 CSS pixels.
+The animation is 2.4 seconds at 60 frames per second.
+Output defaults to 512 × 512 pixels; `--width` and `--height` accept
+positive even integers. The video and poster preserve proportions with
+transparent padding. The preview displays them at half the output dimensions.
 
 ## Use in another project
 

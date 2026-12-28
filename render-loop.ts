@@ -12,12 +12,23 @@ import { render } from "./src/logos/loop.ts";
 const { values } = parseArgs({
   options: {
     output: { type: "string", default: "dist" },
+    width: { type: "string", default: "512" },
+    height: { type: "string", default: "512" },
   },
 });
 
+const width = Number(values.width);
+const height = Number(values.height);
+
+if (
+  ![width, height].every(
+    (value) => Number.isSafeInteger(value) && value > 0 && value % 2 === 0,
+  )
+) {
+  throw new Error("Width and height must be positive even integers.");
+}
+
 const fps = 60;
-const displaySize = 256;
-const size = displaySize * 2; // Render at 2x display resolution
 const count = Math.round((period * fps) / 1000);
 const output = resolve(values.output);
 const frames = await mkdtemp(join(tmpdir(), "artiq-loop-"));
@@ -27,7 +38,7 @@ try {
 
   for (let frame = 0; frame < count; frame++) {
     const time = (frame * period) / count;
-    const image = await png(render(time), size, size);
+    const image = await png(render(time), width, height);
 
     if (frame === 0) {
       await writeFile(join(output, "artiq-loop.png"), image);
@@ -69,6 +80,7 @@ try {
     { stdio: "inherit" },
   );
 
+  // Display at half the output dimensions for a crisp 2x preview.
   await writeFile(
     join(output, "preview.html"),
     `<!doctype html>
@@ -85,7 +97,7 @@ try {
   }
 </style>
 <video src="artiq-loop.webm" autoplay muted loop playsinline
-  width="${displaySize}" height="${displaySize}" aria-label="Animated ARTIQ logo">
+  width="${width / 2}" height="${height / 2}" aria-label="Animated ARTIQ logo">
 </video>
 </html>
 `,
