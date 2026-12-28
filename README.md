@@ -46,12 +46,12 @@ resolved relative to the working directory.
 
 Static exports accept:
 
-| Option     | Values                              | Default |
-| ---------- | ----------------------------------- | ------- |
-| `--logo`   | `artiq`, `artiq-web`, `all`         | `all`   |
-| `--format` | `svg`, `png`, `all`                 | `all`   |
-| `--width`  | Positive integer, PNG canvas width  | `512`   |
-| `--height` | Positive integer, PNG canvas height | `512`   |
+| Option     | Values                                    | Default |
+| ---------- | ----------------------------------------- | ------- |
+| `--logo`   | `artiq`, `artiq-2027`, `artiq-web`, `all` | `all`   |
+| `--format` | `svg`, `png`, `all`                       | `all`   |
+| `--width`  | Positive integer, PNG canvas width        | `512`   |
+| `--height` | Positive integer, PNG canvas height       | `512`   |
 
 PNG exports preserve proportions and center the logo on a transparent
 canvas. SVG exports retain their intrinsic view box.

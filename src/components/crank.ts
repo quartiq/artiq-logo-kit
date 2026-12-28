@@ -125,28 +125,33 @@ const dots = heads
   .map(({ centre, dotRadius }) => circlePath(centre, dotRadius))
   .join("");
 
-export const defs = `
-  <path
-    id="crank-shape"
-    fill-rule="evenodd"
-    d="${outline}${holes}${dots}"
-  />
-`;
-
-export const body = `<use href="#crank-shape" fill="currentColor" />`;
-
 // The shaft stays within the convex hull of the two heads.
 export const bounds = (rotation = 0) =>
   enclose(
     heads.map(({ centre, radius }) => circleBounds(centre, radius, rotation)),
   );
 
-export const cutout = `
-  <use
-    href="#crank-shape"
-    fill="black"
-    stroke="black"
-    stroke-width="${2 * clearance}"
-    stroke-linejoin="round"
-  />
-`;
+const create = (id: string, details: string) => ({
+  defs: `
+    <path
+      id="${id}"
+      fill-rule="evenodd"
+      d="${outline}${details}"
+    />
+  `,
+  body: `<use href="#${id}" fill="currentColor" />`,
+  bounds,
+  cutout: `
+    <use
+      href="#${id}"
+      fill="black"
+      stroke="black"
+      stroke-width="${2 * clearance}"
+      stroke-linejoin="round"
+    />
+  `,
+});
+
+export const { defs, body, cutout } = create("crank-shape", holes + dots);
+
+export const simplified = create("crank-simplified", polygonPath(large.hole));

@@ -22,8 +22,10 @@ const run = (script: string, args: string[], cwd: string) =>
 
 for (const [logo, format] of [
   ["artiq", "svg"],
+  ["artiq-2027", "svg"],
   ["artiq-web", "svg"],
   ["artiq", "png"],
+  ["artiq-2027", "png"],
   ["artiq-web", "png"],
 ]) {
   test(`exports only ${logo}.${format} to the requested directory`, async (t) => {
@@ -58,12 +60,14 @@ for (const [logo, format] of [
   });
 }
 
-test("defaults export both logos in both formats", async (t) => {
+test("defaults export all logos in both formats", async (t) => {
   const cwd = await directory(t);
   const result = run("render", ["--width", "32", "--height", "32"], cwd);
 
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual((await readdir(join(cwd, "dist"))).sort(), [
+    "artiq-2027.png",
+    "artiq-2027.svg",
     "artiq-web.png",
     "artiq-web.svg",
     "artiq.png",

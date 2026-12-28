@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { format } from "prettier";
 import { png } from "./src/png.ts";
 import * as artiq from "./src/logos/artiq.ts";
+import * as artiq2027 from "./src/logos/artiq-2027.ts";
 import * as artiqWeb from "./src/logos/artiq-web.ts";
 
 const { values } = parseArgs({
@@ -28,14 +29,14 @@ if (
 }
 
 const output = resolve(values.output);
-const logos = { artiq, "artiq-web": artiqWeb };
+const logos = { artiq, "artiq-2027": artiq2027, "artiq-web": artiqWeb };
 
 const selected = Object.entries(logos).filter(
   ([name]) => values.logo === "all" || values.logo === name,
 );
 
 if (!selected.length) {
-  throw new Error("Logo must be artiq, artiq-web, or all.");
+  throw new Error(`Logo must be ${Object.keys(logos).join(", ")}, or all.`);
 }
 
 if (!["svg", "png", "all"].includes(values.format)) {

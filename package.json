@@ -18,6 +18,7 @@
   ],
   "exports": {
     "./artiq": "./build/src/logos/artiq.js",
+    "./artiq-2027": "./build/src/logos/artiq-2027.js",
     "./artiq-web": "./build/src/logos/artiq-web.js",
     "./loop": "./build/src/logos/loop.js",
     "./png": "./build/src/png.js"

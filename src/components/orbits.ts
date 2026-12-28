@@ -1,5 +1,5 @@
 import { radians, enclose, ellipseBounds } from "../geometry.ts";
-import { mask } from "../svg.ts";
+import { mask, point } from "../svg.ts";
 
 export const rx = 59.3;
 export const ry = 146.2;
@@ -104,19 +104,17 @@ export const defs =
     `,
   );
 
-export const body = rotations
-  .map(
-    (_, index) => `
-      <use
-        href="#orbit-${index}"
-        mask="url(#weave-${index})"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="${stroke}"
-      />
-    `,
-  )
-  .join("");
+const draw = (orbit: number) => `
+  <use
+    href="#orbit-${orbit}"
+    mask="url(#weave-${orbit})"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="${stroke}"
+  />
+`;
+
+export const body = rotations.map((_, orbit) => draw(orbit)).join("");
 
 export const bounds = (rotation = 0) =>
   enclose(
@@ -124,3 +122,54 @@ export const bounds = (rotation = 0) =>
       ellipseBounds(rx, ry, stroke, orientation + rotation),
     ),
   );
+
+// Short arcs omitted in the simplified variant.
+// Pairs refer to crossing indices, following each ellipse clockwise.
+const omitted = [
+  [[5, 2]], // Vertical orbit: left of the nucleus.
+  [
+    [11, 0], // Rising orbit: right of the nucleus.
+    [8, 1], // Rising orbit: lower-left.
+  ],
+  [
+    [6, 10], // Falling orbit: upper-left.
+    [10, 7], // Falling orbit: upper-right.
+  ],
+];
+
+export const simplified = {
+  defs:
+    defs +
+    omitted
+      .map((arcs, orbit) =>
+        mask(
+          `simplified-${orbit}`,
+          maskBounds,
+          arcs
+            .map(
+              ([start, end]) => `
+                <path
+                  d="M ${point(crossings[start])}
+                     A ${rx} ${ry} ${rotations[orbit]} 0 1
+                       ${point(crossings[end])}"
+                  fill="none"
+                  stroke="black"
+                  stroke-width="${2 * stroke}"
+                />
+              `,
+            )
+            .join(""),
+        ),
+      )
+      .join(""),
+  body: rotations
+    .map(
+      (_, orbit) => `
+        <g mask="url(#simplified-${orbit})">
+          ${draw(orbit)}
+        </g>
+      `,
+    )
+    .join(""),
+  bounds,
+};
