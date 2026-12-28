@@ -95,6 +95,7 @@ The loop renderer accepts time in milliseconds.
 ## Development
 
 ```sh
+npm test
 npm run check
 npm run format:check
 npm run build

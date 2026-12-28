@@ -29,7 +29,8 @@
   "scripts": {
     "build": "tsc",
     "prepare": "npm run build",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && tsc -p test/tsconfig.json",
+    "test": "npm run build && node --test test/*.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "render": "node render.ts",
