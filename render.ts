@@ -1,3 +1,6 @@
+#!/usr/bin/env node
+
+import { join, resolve } from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { format } from "prettier";
@@ -9,6 +12,7 @@ const { values } = parseArgs({
   options: {
     width: { type: "string", default: "512" },
     height: { type: "string", default: "512" },
+    output: { type: "string", default: "dist" },
   },
 });
 
@@ -21,7 +25,7 @@ if (
   throw new Error("Width and height must be positive integers.");
 }
 
-const output = new URL("./dist/", import.meta.url);
+const output = resolve(values.output);
 const logos = { artiq, "artiq-web": artiqWeb };
 
 await mkdir(output, { recursive: true });
@@ -32,10 +36,10 @@ await Promise.all(
 
     await Promise.all([
       writeFile(
-        new URL(`${name}.svg`, output),
+        join(output, `${name}.svg`),
         await format(svg, { parser: "html" }),
       ),
-      writeFile(new URL(`${name}.png`, output), await png(svg, width, height)),
+      writeFile(join(output, `${name}.png`), await png(svg, width, height)),
     ]);
   }),
 );

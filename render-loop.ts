@@ -1,17 +1,25 @@
+#!/usr/bin/env node
+
+import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { period } from "./src/anim.ts";
 import { png } from "./src/png.ts";
 import { render } from "./src/logos/loop.ts";
+
+const { values } = parseArgs({
+  options: {
+    output: { type: "string", default: "dist" },
+  },
+});
 
 const fps = 60;
 const displaySize = 256;
 const size = displaySize * 2; // Render at 2x display resolution
 const count = Math.round((period * fps) / 1000);
-const output = new URL("./dist/", import.meta.url);
+const output = resolve(values.output);
 const frames = await mkdtemp(join(tmpdir(), "artiq-loop-"));
 
 try {
@@ -22,7 +30,7 @@ try {
     const image = await png(render(time), size, size);
 
     if (frame === 0) {
-      await writeFile(new URL("artiq-loop.png", output), image);
+      await writeFile(join(output, "artiq-loop.png"), image);
     }
 
     await writeFile(
@@ -56,13 +64,13 @@ try {
       "28",
       "-threads",
       "2",
-      fileURLToPath(new URL("artiq-loop.webm", output)),
+      join(output, "artiq-loop.webm"),
     ],
     { stdio: "inherit" },
   );
 
   await writeFile(
-    new URL("preview.html", output),
+    join(output, "preview.html"),
     `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
