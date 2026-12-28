@@ -10,9 +10,11 @@ import * as artiqWeb from "./src/logos/artiq-web.ts";
 
 const { values } = parseArgs({
   options: {
+    logo: { type: "string", default: "all" },
+    output: { type: "string", default: "dist" },
+    format: { type: "string", default: "all" },
     width: { type: "string", default: "512" },
     height: { type: "string", default: "512" },
-    output: { type: "string", default: "dist" },
   },
 });
 
@@ -28,18 +30,36 @@ if (
 const output = resolve(values.output);
 const logos = { artiq, "artiq-web": artiqWeb };
 
+const selected = Object.entries(logos).filter(
+  ([name]) => values.logo === "all" || values.logo === name,
+);
+
+if (!selected.length) {
+  throw new Error("Logo must be artiq, artiq-web, or all.");
+}
+
+if (!["svg", "png", "all"].includes(values.format)) {
+  throw new Error("Format must be svg, png, or all.");
+}
+
 await mkdir(output, { recursive: true });
 
 await Promise.all(
-  Object.entries(logos).map(async ([name, logo]) => {
+  selected.map(async ([name, logo]) => {
     const svg = logo.render();
 
-    await Promise.all([
-      writeFile(
+    if (values.format === "svg" || values.format === "all") {
+      await writeFile(
         join(output, `${name}.svg`),
         await format(svg, { parser: "html" }),
-      ),
-      writeFile(join(output, `${name}.png`), await png(svg, width, height)),
-    ]);
+      );
+    }
+
+    if (values.format === "png" || values.format === "all") {
+      await writeFile(
+        join(output, `${name}.png`),
+        await png(svg, width, height),
+      );
+    }
   }),
 );
